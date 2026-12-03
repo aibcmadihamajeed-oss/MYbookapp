@@ -1,0 +1,52 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-display: 'Playfair Display', Georgia, serif;
+    --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  }
+
+  body {
+    font-family: var(--font-sans);
+    background-color: #FAF7F8;
+    color: #1C1619;
+  }
+
+  html.dark body {
+    background-color: #141114;
+    color: #F5EFF2;
+  }
+
+  .font-editorial {
+    font-family: var(--font-display);
+  }
+}
+
+/* Custom subtle scrollbars for sidebars */
+.fb-scrollbar::-webkit-scrollbar {
+  width: 6px;
+}
+.fb-scrollbar::-webkit-scrollbar-track {
+  background: transparent;
+}
+.fb-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(168, 36, 91, 0.18);
+  border-radius: 9999px;
+}
+html.dark .fb-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(244, 166, 200, 0.2);
+}
+
+/* Tabular figures for counts and timestamps */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
